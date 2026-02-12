@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.rylxes.audit</groupId>
+        <groupId>io.github.rylxes.audit</groupId>
         <artifactId>audit-trail-parent</artifactId>
         <version>1.0.0</version>
     </parent>
@@ -16,7 +16,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.rylxes.audit</groupId>
+            <groupId>io.github.rylxes.audit</groupId>
             <artifactId>audit-trail-core</artifactId>
         </dependency>
         <dependency>

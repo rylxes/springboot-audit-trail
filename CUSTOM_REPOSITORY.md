@@ -7,9 +7,9 @@ Implement the `AuditRepository` interface to add support for any data store.
 ```java
 package com.example.audit;
 
-import com.rylxes.audit.model.AuditAction;
-import com.rylxes.audit.model.AuditEvent;
-import com.rylxes.audit.spi.AuditRepository;
+import io.github.rylxes.audit.model.AuditAction;
+import io.github.rylxes.audit.model.AuditEvent;
+import io.github.rylxes.audit.spi.AuditRepository;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;

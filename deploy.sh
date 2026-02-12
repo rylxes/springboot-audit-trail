@@ -194,7 +194,7 @@ if [ "$DEPLOY_CENTRAL" = true ]; then
     echo "  4. Click 'Publish' to release to Maven Central"
     echo ""
     echo "After publishing, your artifacts will be available at:"
-    echo "  https://central.sonatype.com/artifact/com.rylxes.audit/audit-trail-spring-boot-starter"
+    echo "  https://central.sonatype.com/artifact/io.github.rylxes.audit/audit-trail-spring-boot-starter"
 
     # --- Git tag ---
     log_step "Tagging release..."

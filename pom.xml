@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.rylxes.audit</groupId>
+    <groupId>io.github.rylxes.audit</groupId>
     <artifactId>audit-trail-parent</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
@@ -71,47 +71,47 @@
 
             <!-- Internal modules -->
             <dependency>
-                <groupId>com.rylxes.audit</groupId>
+                <groupId>io.github.rylxes.audit</groupId>
                 <artifactId>audit-trail-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.rylxes.audit</groupId>
+                <groupId>io.github.rylxes.audit</groupId>
                 <artifactId>audit-trail-webflux</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.rylxes.audit</groupId>
+                <groupId>io.github.rylxes.audit</groupId>
                 <artifactId>audit-trail-servlet</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.rylxes.audit</groupId>
+                <groupId>io.github.rylxes.audit</groupId>
                 <artifactId>audit-trail-jpa</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.rylxes.audit</groupId>
+                <groupId>io.github.rylxes.audit</groupId>
                 <artifactId>audit-trail-jdbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.rylxes.audit</groupId>
+                <groupId>io.github.rylxes.audit</groupId>
                 <artifactId>audit-trail-r2dbc</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.rylxes.audit</groupId>
+                <groupId>io.github.rylxes.audit</groupId>
                 <artifactId>audit-trail-mongodb</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.rylxes.audit</groupId>
+                <groupId>io.github.rylxes.audit</groupId>
                 <artifactId>audit-trail-test</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.rylxes.audit</groupId>
+                <groupId>io.github.rylxes.audit</groupId>
                 <artifactId>audit-trail-spring-boot-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>

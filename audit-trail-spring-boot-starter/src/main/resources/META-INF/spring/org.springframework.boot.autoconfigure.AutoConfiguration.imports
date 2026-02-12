@@ -1,1 +1,1 @@
-com.rylxes.audit.autoconfigure.AuditTrailAutoConfiguration
+io.github.rylxes.audit.autoconfigure.AuditTrailAutoConfiguration
