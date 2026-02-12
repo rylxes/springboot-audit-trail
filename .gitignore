@@ -1,0 +1,33 @@
+# Maven
+target/
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.factorypath
+*.swp
+*~
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Compiled
+*.class
+
+# Logs
+*.log
+
+# Gradle (legacy — can be removed)
+build/
+.gradle/
+gradle/
+gradlew
+gradlew.bat
+settings.gradle
