@@ -112,6 +112,10 @@ if [ "$DEPLOY_CENTRAL" = true ]; then
         git commit -m "$COMMIT_MSG"
         log_ok "Committed: $COMMIT_MSG"
     fi
+
+    log_step "Pushing to remote..."
+    git push
+    log_ok "Pushed to remote"
 fi
 
 # --- Step 2: Clean ---
@@ -196,15 +200,16 @@ if [ "$DEPLOY_CENTRAL" = true ]; then
     echo "After publishing, your artifacts will be available at:"
     echo "  https://central.sonatype.com/artifact/io.github.rylxes.audit/audit-trail-spring-boot-starter"
 
-    # --- Git tag ---
-    log_step "Tagging release..."
+    # --- Git tag & push ---
+    log_step "Tagging and pushing release..."
     VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout 2>/dev/null || echo "1.0.0")
     if git tag "v$VERSION" 2>/dev/null; then
         log_ok "Tagged: v$VERSION"
-        echo "Push tag with: git push origin v$VERSION"
     else
         log_warn "Tag v$VERSION already exists"
     fi
+    git push origin --tags
+    log_ok "Tags pushed to remote"
 
 else
     echo ""
