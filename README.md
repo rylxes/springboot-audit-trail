@@ -36,49 +36,49 @@ A library inspired by Laravel's [Activity Log](https://github.com/spatie/laravel
 <dependency>
     <groupId>io.github.rylxes.audit</groupId>
     <artifactId>audit-trail-spring-boot-starter</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 </dependency>
 
 <!-- Pick your persistence adapter: -->
 <dependency>
     <groupId>io.github.rylxes.audit</groupId>
     <artifactId>audit-trail-jdbc</artifactId>       <!-- JDBC (MySQL, PostgreSQL, H2) -->
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 </dependency>
 <!-- OR -->
 <dependency>
     <groupId>io.github.rylxes.audit</groupId>
     <artifactId>audit-trail-r2dbc</artifactId>       <!-- R2DBC (reactive) -->
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 </dependency>
 <!-- OR -->
 <dependency>
     <groupId>io.github.rylxes.audit</groupId>
     <artifactId>audit-trail-mongodb</artifactId>     <!-- MongoDB (reactive) -->
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 </dependency>
 
 <!-- Optional: JPA auto-auditing -->
 <dependency>
     <groupId>io.github.rylxes.audit</groupId>
     <artifactId>audit-trail-jpa</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 </dependency>
 ```
 
 **Gradle:**
 ```groovy
-implementation 'io.github.rylxes.audit:audit-trail-spring-boot-starter:1.0.1'
+implementation 'io.github.rylxes.audit:audit-trail-spring-boot-starter:1.0.2'
 
 // Pick your persistence adapter:
-implementation 'io.github.rylxes.audit:audit-trail-jdbc:1.0.1'       // JDBC (MySQL, PostgreSQL, H2)
+implementation 'io.github.rylxes.audit:audit-trail-jdbc:1.0.2'       // JDBC (MySQL, PostgreSQL, H2)
 // OR
-implementation 'io.github.rylxes.audit:audit-trail-r2dbc:1.0.1'      // R2DBC (reactive)
+implementation 'io.github.rylxes.audit:audit-trail-r2dbc:1.0.2'      // R2DBC (reactive)
 // OR
-implementation 'io.github.rylxes.audit:audit-trail-mongodb:1.0.1'     // MongoDB (reactive)
+implementation 'io.github.rylxes.audit:audit-trail-mongodb:1.0.2'     // MongoDB (reactive)
 
 // Optional: JPA auto-auditing
-implementation 'io.github.rylxes.audit:audit-trail-jpa:1.0.1'
+implementation 'io.github.rylxes.audit:audit-trail-jpa:1.0.2'
 ```
 
 ### 2. Use the Fluent API
@@ -257,14 +257,14 @@ When `audit.trail.endpoints.enabled=true`, the following endpoints are available
 <dependency>
     <groupId>io.github.rylxes.audit</groupId>
     <artifactId>audit-trail-test</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <scope>test</scope>
 </dependency>
 ```
 
 **Gradle:**
 ```groovy
-testImplementation 'io.github.rylxes.audit:audit-trail-test:1.0.1'
+testImplementation 'io.github.rylxes.audit:audit-trail-test:1.0.2'
 ```
 
 ```java
