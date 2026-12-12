@@ -45,9 +45,9 @@ All properties are prefixed with `audit.trail`.
 
 The starter auto-detects adapters in this order:
 
-1. **MongoDB** — if `ReactiveMongoTemplate` is on classpath
+1. **JDBC** — if `JdbcTemplate` bean is available
 2. **R2DBC** — if `DatabaseClient` is on classpath
-3. **JDBC** — if `JdbcTemplate` is on classpath
+3. **MongoDB** — if `ReactiveMongoTemplate` is on classpath
 4. **In-Memory** — fallback (not for production)
 
 To override, define a custom `AuditRepository` bean.
