@@ -13,6 +13,7 @@ import io.github.rylxes.audit.spi.AuditRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -34,7 +35,10 @@ import java.util.List;
  * the appropriate beans.
  * </p>
  */
-@AutoConfiguration
+@AutoConfiguration(after = {
+        org.springframework.boot.autoconfigure.jdbc.JdbcTemplateAutoConfiguration.class,
+        org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration.class
+})
 @EnableConfigurationProperties(AuditTrailProperties.class)
 @ConditionalOnProperty(prefix = "audit.trail", name = "enabled", havingValue = "true", matchIfMissing = true)
 @Slf4j
@@ -91,10 +95,19 @@ public class AuditTrailAutoConfiguration {
 
     // -----------------------------------------------------------------------
     // Persistence adapters (conditional on classpath)
+    //
+    // Every integration below lives in an optional audit-trail module. Each
+    // nested configuration names a class from its module in @ConditionalOnClass
+    // (string form), so an app that has, say, the Servlet API but not
+    // audit-trail-servlet skips it instead of failing to start. @Bean methods
+    // whose return type comes from such a module also give
+    // @ConditionalOnMissingBean an explicit type, so Spring never has to load
+    // that class to deduce it.
     // -----------------------------------------------------------------------
 
     @Configuration
-    @ConditionalOnClass(name = "org.springframework.jdbc.core.JdbcTemplate")
+    @ConditionalOnClass(name = "io.github.rylxes.audit.jdbc.JdbcAuditRepository")
+    @ConditionalOnBean(type = "org.springframework.jdbc.core.JdbcTemplate")
     @ConditionalOnMissingBean(AuditRepository.class)
     static class JdbcAuditRepositoryConfiguration {
 
@@ -112,7 +125,8 @@ public class AuditTrailAutoConfiguration {
     }
 
     @Configuration
-    @ConditionalOnClass(name = "org.springframework.r2dbc.core.DatabaseClient")
+    @ConditionalOnClass(name = {"org.springframework.r2dbc.core.DatabaseClient",
+            "io.github.rylxes.audit.r2dbc.R2dbcAuditRepository"})
     @ConditionalOnMissingBean(AuditRepository.class)
     static class R2dbcAuditRepositoryConfiguration {
 
@@ -131,7 +145,8 @@ public class AuditTrailAutoConfiguration {
     }
 
     @Configuration
-    @ConditionalOnClass(name = "org.springframework.data.mongodb.core.ReactiveMongoTemplate")
+    @ConditionalOnClass(name = {"org.springframework.data.mongodb.core.ReactiveMongoTemplate",
+            "io.github.rylxes.audit.mongodb.MongoAuditRepository"})
     @ConditionalOnMissingBean(AuditRepository.class)
     static class MongoAuditRepositoryConfiguration {
 
@@ -146,23 +161,16 @@ public class AuditTrailAutoConfiguration {
         }
     }
 
-    @Configuration
-    @ConditionalOnMissingBean(AuditRepository.class)
-    static class InMemoryAuditRepositoryConfiguration {
-
-        @Bean
-        AuditRepository inMemoryAuditRepository() {
-            log.warn("No audit persistence adapter found — using in-memory storage (not recommended for production)");
-            return new io.github.rylxes.audit.test.InMemoryAuditRepository();
-        }
-    }
+    // InMemory fallback moved to AuditTrailFallbackAutoConfiguration to ensure
+    // it runs AFTER all persistence adapter conditions are evaluated.
 
     // -----------------------------------------------------------------------
     // WebFlux support
     // -----------------------------------------------------------------------
 
     @Configuration
-    @ConditionalOnClass(name = "org.springframework.web.server.WebFilter")
+    @ConditionalOnClass(name = {"org.springframework.web.server.WebFilter",
+            "io.github.rylxes.audit.webflux.AuditWebFilter"})
     @ConditionalOnProperty(prefix = "audit.trail.web-filter", name = "enabled", havingValue = "true", matchIfMissing = true)
     static class WebFluxAuditConfiguration {
 
@@ -177,7 +185,7 @@ public class AuditTrailAutoConfiguration {
         }
 
         @Bean
-        @ConditionalOnMissingBean
+        @ConditionalOnMissingBean(type = "io.github.rylxes.audit.webflux.ReactiveAuditableAspect")
         @ConditionalOnClass(name = "org.aspectj.lang.annotation.Aspect")
         io.github.rylxes.audit.webflux.ReactiveAuditableAspect reactiveAuditableAspect(
                 AuditService auditService, CauserResolver causerResolver) {
@@ -190,7 +198,8 @@ public class AuditTrailAutoConfiguration {
     // -----------------------------------------------------------------------
 
     @Configuration
-    @ConditionalOnClass(name = "jakarta.servlet.Filter")
+    @ConditionalOnClass(name = {"jakarta.servlet.Filter",
+            "io.github.rylxes.audit.servlet.AuditServletFilter"})
     @ConditionalOnProperty(prefix = "audit.trail.web-filter", name = "enabled", havingValue = "true", matchIfMissing = true)
     static class ServletAuditConfiguration {
 
@@ -205,7 +214,7 @@ public class AuditTrailAutoConfiguration {
         }
 
         @Bean
-        @ConditionalOnMissingBean
+        @ConditionalOnMissingBean(type = "io.github.rylxes.audit.servlet.ServletAuditableAspect")
         @ConditionalOnClass(name = "org.aspectj.lang.annotation.Aspect")
         io.github.rylxes.audit.servlet.ServletAuditableAspect servletAuditableAspect(
                 AuditService auditService, CauserResolver causerResolver) {
@@ -218,7 +227,8 @@ public class AuditTrailAutoConfiguration {
     // -----------------------------------------------------------------------
 
     @Configuration
-    @ConditionalOnClass(name = "jakarta.persistence.EntityManager")
+    @ConditionalOnClass(name = {"jakarta.persistence.EntityManager",
+            "io.github.rylxes.audit.jpa.AuditEntityListener"})
     static class JpaAuditConfiguration {
 
         @Bean

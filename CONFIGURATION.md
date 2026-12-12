@@ -45,12 +45,17 @@ All properties are prefixed with `audit.trail`.
 
 The starter auto-detects adapters in this order:
 
-1. **MongoDB** — if `ReactiveMongoTemplate` is on classpath
-2. **R2DBC** — if `DatabaseClient` is on classpath
-3. **JDBC** — if `JdbcTemplate` is on classpath
+1. **JDBC** — if a `JdbcTemplate` bean is available and `audit-trail-jdbc` is on the classpath
+2. **R2DBC** — if `DatabaseClient` and `audit-trail-r2dbc` are on the classpath
+3. **MongoDB** — if `ReactiveMongoTemplate` and `audit-trail-mongodb` are on the classpath
 4. **In-Memory** — fallback (not for production)
 
 To override, define a custom `AuditRepository` bean.
+
+The web and JPA integrations work the same way: the servlet filter and aspect need
+`audit-trail-servlet`, the WebFlux filter and aspect need `audit-trail-webflux`, and the JPA
+entity listener needs `audit-trail-jpa`. An integration whose module is missing is skipped,
+even when the matching Spring or Jakarta API is on the classpath.
 
 ## Disabling Features
 
